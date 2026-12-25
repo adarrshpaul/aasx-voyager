@@ -87,7 +87,7 @@ test("after a failed load the next call tries again", () => {
   const script = `
     import { init, getSampleAasx } from ${JSON.stringify(new URL("../packages/aasx-parser/index.js", import.meta.url).href)};
     const failed = await init({ wasm: new Uint8Array([1, 2, 3]) }).then(() => false, () => true);
-    console.log(failed, (await getSampleAasx()).length > 1000);`;
+    process.stdout.write(String(failed) + ' ' + ((await getSampleAasx()).length > 1000));`;
   assert.equal(execFileSync(process.execPath, ["--input-type=module", "-e", script], { encoding: "utf8" }).trim(), "true true");
 });
 
