@@ -35,7 +35,11 @@ export async function init(options = {}) {
     await initWasm(wasmUrl);
     ready = true;
   })();
-  return loading;
+  try {
+    await loading;
+  } finally {
+    loading = null; // after a failure, for example no network, the next call tries again
+  }
 }
 
 /** An open package. It holds WebAssembly memory until `free()` or the end of a `using` block. */
@@ -104,8 +108,12 @@ export async function open(input) {
   else if (input instanceof Uint8Array) bytes = input;
   else throw new TypeError("Expected input to be Uint8Array, ArrayBuffer, or Blob");
   const raw = new AasxDocument(bytes);
-  const data = raw.package();
-  return new AasxPackage(raw, data);
+  try {
+    return new AasxPackage(raw, raw.package());
+  } catch (error) {
+    raw.free();
+    throw error;
+  }
 }
 
 /** The built-in sample: a fictional ACME actuator. */

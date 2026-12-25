@@ -10,3 +10,4 @@ packages/aasx-toolkit/index.js
 packages/aasx-toolkit/index.d.ts
 packages/aasx-toolkit/headless.js
 packages/aasx-toolkit/headless.d.ts
+packages/aasx-toolkit/tidy.js

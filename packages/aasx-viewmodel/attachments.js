@@ -73,7 +73,7 @@ function pathOf(el, ancestors) {
 
 /**
  * All files of the package. `role` is "package" for the parts that only describe the package. `status` is "embedded" (dataUrl holds the bytes), "external" (url is a web
- * address) or "missing" (an element names a file that the package does not contain).
+ * address), "missing" (an element names a file that the package does not contain) or "damaged" (the bytes cannot be read).
  */
 export function attachedFiles(pkg, submodels, text) {
   const all = typeof pkg.files === 'function' ? pkg.files() : [];
@@ -90,7 +90,7 @@ export function attachedFiles(pkg, submodels, text) {
     const contentType = typeOf(name, declared, found && found.contentType);
     const external = !found && isExternal(path);
     const dataUrl = found ? withType(read(found.path), contentType) : null;
-    const file = { path, name, title: name, contentType, kind: kindOf(contentType), status: external ? 'external' : dataUrl ? 'embedded' : 'missing', dataUrl, url: external ? path : null, usedBy: [], role: 'attachment', ...extra };
+    const file = { path, name, title: name, contentType, kind: kindOf(contentType), status: external ? 'external' : dataUrl ? 'embedded' : found ? 'damaged' : 'missing', dataUrl, url: external ? path : null, usedBy: [], role: 'attachment', ...extra };
     files.set(key, file);
     return file;
   };

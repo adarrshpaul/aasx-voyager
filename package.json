@@ -4,8 +4,17 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-wasm.mjs && node scripts/sync-toolkit.mjs",
-    "test": "node --test tests/*.test.mjs && node scripts/test-packages.mjs",
+    "test": "node --test tests/*.test.mjs && tsc -p tests/types && node scripts/test-packages.mjs",
     "test:rust": "cargo test --manifest-path crate/Cargo.toml"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=22.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3"
+  }
 }

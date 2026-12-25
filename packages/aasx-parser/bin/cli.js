@@ -9,6 +9,10 @@ const pkgJson = JSON.parse(
   readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf-8')
 );
 
+// Names in a file can hold terminal control codes, which could hide or fake output. They are not printed.
+const printable = (data) =>
+  JSON.parse(JSON.stringify(data, (_, value) => (typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ') : value)));
+
 const args = process.argv.slice(2);
 const command = args[0];
 
@@ -55,10 +59,7 @@ async function runInspect(filePath) {
   const pkg = await open(bytes);
   const parseMs = (performance.now() - t0).toFixed(2);
 
-  const env = pkg.environment;
-  const shells = pkg.shells;
-  const submodels = pkg.submodels;
-  const files = pkg.files();
+  const { shells, submodels, files } = printable({ shells: pkg.shells, submodels: pkg.submodels, files: pkg.files() });
 
   console.log(`\n\x1b[1m\x1b[36m⚡ AASX Container Inspector\x1b[0m \x1b[90m(WASM Engine · parsed in ${parseMs}ms)\x1b[0m`);
   console.log(`\x1b[90mFile:\x1b[0m \x1b[1m${basename(fullPath)}\x1b[0m \x1b[90m(${(bytes.length / 1024).toFixed(1)} KB)\x1b[0m\n`);
@@ -116,7 +117,12 @@ async function runInspect(filePath) {
     }
   }
 
-  const thumb = pkg.thumbnailDataUrl();
+  let thumb = null;
+  try {
+    thumb = pkg.thumbnailDataUrl();
+  } catch {
+    // A damaged picture must not hide the rest.
+  }
   console.log(`\n\x1b[90mThumbnail:\x1b[0m ${thumb ? '\x1b[32mPresent (Base64)\x1b[0m' : '\x1b[90mNone\x1b[0m'}`);
   console.log(`\x1b[90mConcept Descriptions:\x1b[0m ${pkg.conceptDescriptions.length}\n`);
 
@@ -205,6 +211,6 @@ async function main() {
 }
 
 main().catch(err => {
-  console.error('\x1b[31mFatal error:\x1b[0m', err);
+  console.error(`\x1b[31mError:\x1b[0m ${printable(err.message)}`);
   process.exit(1);
 });

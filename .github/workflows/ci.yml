@@ -19,8 +19,11 @@ jobs:
       - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
       - run: cargo test --locked --manifest-path crate/Cargo.toml
       - run: cargo install wasm-pack --version 0.13.1 --locked
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm test
+      - name: More damaged files, with a new seed each time
+        run: SEED=$RANDOM CASES=40000 node --test tests/damaged-files.test.mjs
   advisories:
     runs-on: ubuntu-latest
     steps:

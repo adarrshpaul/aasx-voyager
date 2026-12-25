@@ -105,6 +105,7 @@ const details = (f) => [f.name === f.title ? '' : f.name, TYPE_NAMES[f.kind] || 
 function fileActions(f, index) {
   if (f.status === 'external') return html`<a class="file-btn" href="${safeUrl(f.url)}" target="_blank" rel="noopener noreferrer">Open website</a>`;
   if (f.status === 'missing') return html`<span class="file-missing">Not in this package</span>`;
+  if (f.status === 'damaged') return html`<span class="file-missing">This file is damaged</span>`;
   return html`
     ${f.kind === 'other' ? '' : html`<button type="button" class="file-btn" data-open="${index}" aria-label="Open ${f.title}">Open</button>`}
     <button type="button" class="file-btn" data-download="${index}" aria-label="Download ${f.title}">Download</button>`;
@@ -241,7 +242,7 @@ function renderTreeNode(n, openSet, vm, parent = '') {
   const file = n.file == null ? null : (vm.files || [])[n.file];
   const value = file && file.dataUrl
     ? html`<button type="button" class="tree-file" ${raw(file.kind === 'other' ? 'data-download' : 'data-open')}="${n.file}" aria-label="${file.kind === 'other' ? 'Download' : 'Open'} ${file.name}">${file.name}</button>`
-    : file && file.status === 'missing' ? `${file.name} (not in this package)` : n.value || (/^(Operation|Capability)$/.test(n.type) ? n.type : '');
+    : file && file.status === 'missing' ? `${file.name} (not in this package)` : file && file.status === 'damaged' ? `${file.name} (damaged)` : n.value || (/^(Operation|Capability)$/.test(n.type) ? n.type : '');
   return html`
     <li class="tree-leaf" data-select="${n.id}">
       <span>${n.label || n.id}</span>
@@ -277,7 +278,7 @@ export function passport(vm) {
   const rows = [
     ['Submodel ID', cf.submodelId],
     ['Calculation Method', cf.calculationMethod],
-    ['Carbon Footprint (CO2e)', cf.totalCo2e != null ? `${cf.totalCo2e} ${cf.unit || ''}`.trim() : null]
+    ['Carbon Footprint (CO2e)', cf.totalCo2e != null ? `${cf.totalCo2e} ${cf.unit || ''}`.trim() + (cf.valueCount > 1 ? ` (first of ${cf.valueCount} values in this file)` : '') : null]
   ].filter(([, v]) => v != null && v !== '');
 
   return html`

@@ -129,7 +129,7 @@ Every file in the package. `role` is `"package"` for the parts that only describ
     title: "Operating instructions and data sheet", // Title of the document that uses the file, or the file name
     kind: "pdf",                                    // "image", "pdf", "text", "audio", "video" or "other"
     contentType: "application/pdf",
-    status: "embedded",                             // "external": see url. "missing": named, but not in the package
+    status: "embedded",                             // "external": see url. "missing": named, but not in the package. "damaged": its bytes cannot be read
     dataUrl: "data:application/pdf;base64,...",
     url: null,
     path: "/aasx/files/datasheet.pdf",

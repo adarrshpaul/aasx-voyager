@@ -5,7 +5,7 @@ An `.aasx` file can come from anyone, so the parser treats every file as hostile
 on one XML element.
 `tests/limits.test.mjs` checks the ZIP and attribute limits on the built WebAssembly.
 
-**Version 0.3.1, the current one on npm, does not have the ZIP limits.** Don't use it for files that you don't trust.
+**Version 0.3.1 on npm does not have the ZIP limits.** Use 0.4.0 or later for files that you don't trust.
 
 ## Known advisories
 
