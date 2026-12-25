@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true, "noEmit": true, "target": "es2022", "module": "nodenext", "lib": ["es2022", "dom", "esnext.disposable"], "types": [], "skipLibCheck": false,
+    "baseUrl": ".",
+    "paths": {
+      "aasx-parser": ["../../packages/aasx-parser/index.d.ts"],
+      "aasx-parser/headless": ["../../packages/aasx-parser/headless.d.ts"],
+      "aasx-viewmodel": ["../../packages/aasx-viewmodel/index.d.ts"],
+      "aasx-viewer": ["../../packages/aasx-viewer/index.d.ts"],
+      "aasx-toolkit": ["../../packages/aasx-toolkit/index.d.ts"]
+    }
+  },
+  "files": ["use.ts"]
+}

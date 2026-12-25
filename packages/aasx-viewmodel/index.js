@@ -1,5 +1,6 @@
 import { attachedFiles, documentsOf, treeOf } from "./attachments.js";
 import { isTimeSeries, timeSeriesOf } from "./timeseries.js";
+import { referenceText, thumbnailOf, tidyList } from "./tidy.js";
 var SEMANTIC_IDS = {
   NAMEPLATE_SUBMODEL: [
     "https://admin-shell.io/idta/nameplate/2/0/nameplate",
@@ -101,6 +102,9 @@ function elementText(element, language) {
   }
   if (element.modelType === "MultiLanguageProperty") {
     return getLocalizedText(element.value, language);
+  }
+  if (element.value && typeof element.value == "object" && !Array.isArray(element.value)) {
+    return referenceText(element.value);
   }
   if (element.modelType === "Range") {
     var min = element.min !== undefined && element.min !== null ? String(element.min) : "";
@@ -231,63 +235,54 @@ function buildTechnicalData(pkg, submodel, concepts, language) {
     sections: sections,
   };
 }
+// The CO2 amount: ECLASS 0173-1#02-ABG855 in IDTA 02023, or one of its usual names. Other elements also have "pcf" in their
+// name, for example the reference quantity and the life cycle phase, so a part of a name is not enough.
+var CO2_ID = /^0173-1#02-abg855(#|$)/i;
+var CO2_NAME = /^(pcf|total|product)*_?(co2_?(eq?|equivalent)?_?(footprint|emissions?)?|carbonfootprint|gwp)_?(total|value|kg)?$/i;
+var NUMBER = /^[-+]?\d+(\.\d+)?(e[-+]?\d+)?$/i;
 function buildCarbonFootprint(pkg, submodel, language) {
-  var elements = submodel.submodelElements || [];
+  var amounts = [];
   var result = {
     submodelId: submodel.id,
     totalCo2e: null,
+    valueCount: 0,
     unit: "",
     calculationMethod: null,
     hasData: false,
   };
   function visit(list) {
-    if (!(!list || !Array.isArray(list))) {
-      for (var i = 0; i < list.length; i++) {
-        var element = list[i];
-        var idShort = (element.idShort || "").toLowerCase();
-        if (
-          idShort.indexOf("method") !== -1 ||
-          idShort.indexOf("standard") !== -1 ||
-          idShort.indexOf("rulebook") !== -1
-        ) {
-          var method = elementText(element, language);
-          if (method) {
-            result.calculationMethod = method;
-          }
-        }
-        if (
-          idShort.indexOf("co2") !== -1 ||
-          idShort.indexOf("pcf") !== -1 ||
-          idShort.indexOf("carbon") !== -1
-        ) {
-          var amount = elementText(element, language);
-          if (amount && !isNaN(parseFloat(amount))) {
-            result.totalCo2e = parseFloat(amount).toFixed(2);
-            result.hasData = true;
-          }
-        }
-        if (idShort.indexOf("unit") !== -1) {
-          var unit = elementText(element, language);
-          if (unit) {
-            result.unit = unit;
-          }
-        }
-        if (element.value && Array.isArray(element.value)) {
-          visit(element.value);
-        }
+    for (var element of list || []) {
+      var idShort = element.idShort || "";
+      var keys = (element.semanticId && element.semanticId.keys) || [];
+      var isAmount = CO2_NAME.test(idShort) || keys.some((key) => CO2_ID.test(key.value));
+      var isGroup = Array.isArray(element.value) && element.modelType !== "MultiLanguageProperty";
+      var text = elementText(element, language).trim();
+      if (!isGroup && isAmount && NUMBER.test(text)) {
+        amounts.push(text);
+      } else if (!result.calculationMethod && /method|standard|rulebook/i.test(idShort) && text) {
+        result.calculationMethod = text;
+      } else if (!isGroup && !result.unit && /^(co2_?(eq?)?_?|pcf_?)?unit$/i.test(idShort)) {
+        result.unit = text;
       }
+      if (isGroup) visit(element.value);
     }
   }
-  visit(elements);
+  visit(submodel.submodelElements);
+  if (amounts.length) {
+    // The text of the file, not a rounded number: 0.004 must not become 0.00.
+    result.totalCo2e = amounts[0];
+    result.valueCount = amounts.length;
+    result.hasData = true;
+  }
   return result;
 }
 function toViewModel(pkg, options) {
   options = options || {};
   var language = options.language || "en";
-  var shells = pkg.shells || (pkg.environment && pkg.environment.assetAdministrationShells) || [];
-  var submodels = pkg.submodels || (pkg.environment && pkg.environment.submodels) || [];
-  var conceptDescriptions =
-    pkg.conceptDescriptions || (pkg.environment && pkg.environment.conceptDescriptions) || [];
+  var environment = pkg.environment || {};
+  var shells = tidyList(pkg.shells || environment.assetAdministrationShells);
+  var submodels = tidyList(pkg.submodels || environment.submodels);
+  var conceptDescriptions = tidyList(pkg.conceptDescriptions || environment.conceptDescriptions);
   var concepts = new Map();
   for (var i = 0; i < conceptDescriptions.length; i++) {
     var concept = conceptDescriptions[i];
@@ -314,7 +309,7 @@ function toViewModel(pkg, options) {
     assetKind: assetInfo.assetKind || "",
     globalAssetId: assetInfo.globalAssetId || "",
     specificAssetIds: specificAssetIds,
-    thumbnailUrl: typeof pkg.thumbnailDataUrl == "function" ? pkg.thumbnailDataUrl() : null,
+    thumbnailUrl: thumbnailOf(pkg),
   };
   var files = attachedFiles(pkg, submodels, function (element) {
     return getLocalizedText(element, language);

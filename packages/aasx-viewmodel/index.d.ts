@@ -77,7 +77,7 @@ export interface AttachedFile {
   /** "package": the part only describes the package, for example its relationships or the AAS environment. */
   role: 'attachment' | 'package';
   /** "missing": an element names this file, but the package does not contain it. */
-  status: 'embedded' | 'external' | 'missing';
+  status: 'embedded' | 'external' | 'missing' | 'damaged';
   /** The bytes as a data URL. Null when the file is external or missing. */
   dataUrl: string | null;
   /** Web address of an external file. */
@@ -93,8 +93,10 @@ export interface HandoverDocumentationViewModel {
 
 export interface CarbonFootprintViewModel {
   submodelId: string;
-  /** CO2 equivalent as text with two decimals, or null when the submodel has no value. */
+  /** The first CO2 amount, as written in the file, or null when the submodel has no value. */
   totalCo2e: string | null;
+  /** How many CO2 amounts the submodel has. They are not added up. */
+  valueCount: number;
   /** Unit from the submodel, or an empty string. */
   unit: string;
   calculationMethod: string | null;

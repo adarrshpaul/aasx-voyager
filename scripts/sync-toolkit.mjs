@@ -9,7 +9,7 @@ const replaceOnce = (text, from, to) => {
   return text.replace(from, () => to);
 };
 
-for (const path of ["wasm", "bin", "headless.js", "headless.d.ts"]) cpSync(parser(path), toolkit(path), { recursive: true });
+for (const path of ["wasm", "bin", "headless.js", "headless.d.ts", "tidy.js"]) cpSync(parser(path), toolkit(path), { recursive: true });
 
 let js = readFileSync(parser("index.js"), "utf8");
 const names = "open, openAasx, init, getSampleAasx, AasxPackage, toHeadlessViewModel, toViewModel, fromEnvironment, getLocalizedText";

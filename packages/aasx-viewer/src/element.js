@@ -129,6 +129,7 @@ export class AasxViewerElement extends Base {
     this.#request = new AbortController();
     try {
       const response = await fetch(url, { signal: this.#request.signal });
+      if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
       this.model = await response.json();
     } catch (error) {
       if (error.name !== "AbortError") {

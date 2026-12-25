@@ -1,3 +1,4 @@
+import { referenceText, thumbnailOf, tidyList } from "./tidy.js";
 const SEMANTIC_IDS = {
   NAMEPLATE_SUBMODEL: [
     "https://admin-shell.io/idta/nameplate/2/0/nameplate",
@@ -66,7 +67,9 @@ function elementText(element, language = "en") {
     ? element.modelType === "MultiLanguageProperty" || Array.isArray(element.value)
       ? getLocalizedText(element.value, language)
       : element.value !== undefined && element.value !== null
-        ? String(element.value)
+        ? typeof element.value == "object"
+          ? referenceText(element.value)
+          : String(element.value)
         : ""
     : "";
 }
@@ -201,9 +204,9 @@ function buildDocumentation(pkg, submodel, language) {
 function buildTree(elements, language) {
   return !elements || !Array.isArray(elements)
     ? []
-    : elements.map((element) => {
+    : elements.map((element, index) => {
         const node = {
-          id: element.idShort || Math.random().toString(36).substring(7),
+          id: element.idShort || `[${index}]`,
           label: element.idShort || "Element",
           type: element.modelType || "Property",
           value: elementText(element, language),
@@ -220,9 +223,9 @@ function buildTree(elements, language) {
 }
 export function toHeadlessViewModel(pkg, options = {}) {
   const language = options.language || "en";
-  const shells = pkg.shells || pkg.assetAdministrationShells || [];
-  const submodels = pkg.submodels || [];
-  const conceptDescriptions = pkg.conceptDescriptions || [];
+  const shells = tidyList(pkg.shells || pkg.assetAdministrationShells);
+  const submodels = tidyList(pkg.submodels);
+  const conceptDescriptions = tidyList(pkg.conceptDescriptions);
   const concepts = new Map();
   for (const item of conceptDescriptions)
     if (item.id) {
@@ -238,7 +241,7 @@ export function toHeadlessViewModel(pkg, options = {}) {
       }
   }
   const thumbnailUrl =
-    typeof pkg.thumbnailDataUrl == "function" ? pkg.thumbnailDataUrl() : pkg.thumbnailUrl || null;
+    thumbnailOf(pkg) || pkg.thumbnailUrl || null;
   const shell = {
     id: firstShell.id || "",
     idShort: firstShell.idShort || "Asset",

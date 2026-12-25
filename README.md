@@ -37,8 +37,8 @@ pkg.free();
 
 The parser is in [`crate`](crate). It makes no network requests, and the file stays in memory on your device.
 
-> **npm still has 0.3.1, which is older than this source.** It doesn't have the size and ZIP-bomb limits, so don't use it for
-> files you don't trust. Version 0.4.0 fixes that. See the [changelog](CHANGELOG.md).
+> **Use 0.4.0 or later.** Earlier versions on npm don't have the size and ZIP-bomb limits, and can show a wrong carbon footprint. See
+> the [changelog](CHANGELOG.md).
 
 ## What it doesn't do
 
@@ -51,8 +51,9 @@ The parser is in [`crate`](crate). It makes no network requests, and the file st
 
 ## Build it
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). The tests cover the Rust parser, the size limits on the built WebAssembly, and a clean
-install of all four packages.
+See [CONTRIBUTING.md](CONTRIBUTING.md). The tests cover the Rust parser, the limits on the built
+WebAssembly, thousands of damaged files, the view model, the viewer and the React component in a real Chrome, the type files, and a
+clean install of all four packages. The Angular component is only compiled, not tested.
 
 ## Who makes this
 
