@@ -21,3 +21,10 @@ jobs:
       - run: cargo install wasm-pack --version 0.13.1 --locked
       - run: npm run build
       - run: npm test
+  advisories:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: crate/Cargo.toml

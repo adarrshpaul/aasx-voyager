@@ -1,6 +1,6 @@
 # aasx-toolkit
 
-**aasx-toolkit is the AASX parser and the view model in one npm package.** It opens Asset Administration Shell (`.aasx`) packages in Node.js, browsers and edge workers. The parser is written in Rust and compiled to WebAssembly (about 196 kB gzipped, no dependencies).
+**aasx-toolkit is the AASX parser and the view model in one npm package.** It opens Asset Administration Shell (`.aasx`) packages in Node.js, browsers and edge workers. The parser is written in Rust and compiled to WebAssembly (about 242 kB gzipped, no dependencies).
 
 [![npm](https://img.shields.io/npm/v/aasx-toolkit)](https://www.npmjs.com/package/aasx-toolkit)
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)

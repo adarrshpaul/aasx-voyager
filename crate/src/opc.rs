@@ -118,14 +118,15 @@ impl<'a> OpcPackage<'a> {
             let f = zip
                 .by_index_raw(index)
                 .map_err(|e| AasxError::InvalidPackage(format!("corrupt ZIP entry #{index}: {e}")))?;
+            // A name in an unknown encoding must not stop the rest of the package from opening.
+            let name = f.name().map(|n| n.into_owned()).unwrap_or_else(|_| String::from_utf8_lossy(f.name_raw()).into_owned());
             total_uncompressed = total_uncompressed.saturating_add(f.size());
             if total_uncompressed > 512 * 1024 * 1024 {
                 return Err(AasxError::InvalidPackage("ZipBombDetected: total uncompressed size exceeds limit of 512 MB".into()));
             }
             if f.compressed_size() > 0 && f.size() > 10 * 1024 * 1024 && (f.size() / f.compressed_size()) > 200 {
-                return Err(AasxError::InvalidPackage(format!("ZipBombDetected: suspicious compression ratio on '{}'", f.name())));
+                return Err(AasxError::InvalidPackage(format!("ZipBombDetected: suspicious compression ratio on '{name}'")));
             }
-            let name = f.name().to_string();
             entries.push(Entry { index, norm: normalize_part_name(&name), is_dir: f.is_dir(), name });
         }
         Ok(OpcPackage { zip, entries })

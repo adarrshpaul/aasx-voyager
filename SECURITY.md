@@ -9,9 +9,7 @@ on one XML element.
 
 ## Known advisories
 
-Two dependencies, `zip` 0.6 and `quick-xml` 0.31, have published advisories. `crate/deny.toml` lists each one, and why this code
-doesn't use the affected part or how it limits the effect. No outside expert has checked those reasons. Upgrading both is the
-better fix, and it hasn't been done yet.
+The Rust dependencies have no published advisories as of 25 December 2026, and CI checks them again on every change.
 
 `tools/aasx-viewer-angular-build` compiles the Angular component with Angular 18, which has published advisories too. It's a
 development tool. None of its dependencies are in the npm packages.

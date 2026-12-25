@@ -5,7 +5,7 @@
 //! DTDs and entity declarations are never expanded.
 
 use quick_xml::events::{BytesStart, Event};
-use quick_xml::Reader;
+use quick_xml::{Reader, XmlVersion};
 
 /// Hard cap on element nesting to keep hostile input from exhausting memory/stack.
 pub const MAX_XML_DEPTH: usize = 256;
@@ -81,7 +81,7 @@ fn start_node(e: &BytesStart) -> Result<Node, String> {
         let a = a.map_err(|err| format!("invalid attribute on <{name}>: {err}"))?;
         let key = String::from_utf8_lossy(a.key.as_ref()).into_owned();
         let value = a
-            .unescape_value()
+            .normalized_value(XmlVersion::Implicit1_0)
             .map_err(|err| format!("invalid attribute value on <{name}>: {err}"))?
             .into_owned();
         attrs.push((key, value));
@@ -129,8 +129,21 @@ pub fn parse(xml: &[u8]) -> Result<Node, String> {
             }
             Event::Text(t) => {
                 if let Some(top) = stack.last_mut() {
-                    let s = t.unescape().map_err(|e| format!("invalid text content: {e}"))?;
+                    let s = t.decode().map_err(|e| format!("invalid text content: {e}"))?;
                     top.text.push_str(&s);
+                }
+            }
+            // quick-xml reports each entity, such as &amp; or &#228;, as its own event.
+            Event::GeneralRef(r) => {
+                if let Some(top) = stack.last_mut() {
+                    if let Some(c) = r.resolve_char_ref().map_err(|e| format!("invalid text content: {e}"))? {
+                        top.text.push(c);
+                    } else {
+                        let name = r.decode().map_err(|e| format!("invalid text content: {e}"))?;
+                        let s = quick_xml::escape::resolve_predefined_entity(&name)
+                            .ok_or_else(|| format!("invalid text content: unknown entity '{name}'"))?;
+                        top.text.push_str(s);
+                    }
                 }
             }
             Event::CData(c) => {
@@ -148,4 +161,21 @@ pub fn parse(xml: &[u8]) -> Result<Node, String> {
         return Err(format!("unexpected end of document: <{}> not closed", stack[stack.len() - 1].name));
     }
     root.ok_or_else(|| "document has no root element".to_string())
+}
+
+#[cfg(test)]
+mod entity_tests {
+    use super::parse;
+
+    #[test]
+    fn keeps_entities_and_spaces_in_text() {
+        let node = parse("<a b=\"x &amp; y\"> R&amp;D &lt;5&#176;C &#xE4; </a>".as_bytes()).unwrap();
+        assert_eq!(node.text, " R&D <5\u{b0}C \u{e4} ");
+        assert_eq!(node.attrs[0].1, "x & y");
+    }
+
+    #[test]
+    fn refuses_unknown_entities() {
+        assert!(parse(b"<a>&boom;</a>").is_err());
+    }
 }

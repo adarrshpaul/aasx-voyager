@@ -7,7 +7,7 @@ use std::io::Write;
 fn zip(parts: &[(&str, &[u8])]) -> Vec<u8> {
     let mut w = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
     for (n, b) in parts {
-        w.start_file(*n, zip::write::FileOptions::default().compression_method(zip::CompressionMethod::Deflated)).unwrap();
+        w.start_file(*n, zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated)).unwrap();
         w.write_all(b).unwrap();
     }
     w.finish().unwrap().into_inner()

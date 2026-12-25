@@ -3,7 +3,7 @@
 
 use std::io::{Cursor, Write};
 
-use zip::write::FileOptions;
+use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipWriter};
 
 pub const SAMPLE_ENV_PATH: &str = "aasx/aasenv-root.aas.xml";
@@ -471,7 +471,7 @@ const SPEC_RELS: &str = r#"<?xml version="1.0" encoding="utf-8"?>
 /// Write named parts into a deflated ZIP archive.
 pub fn write_zip(parts: &[(&str, &[u8])]) -> Vec<u8> {
     let mut zip = ZipWriter::new(Cursor::new(Vec::new()));
-    let opts = FileOptions::default().compression_method(CompressionMethod::Deflated);
+    let opts = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated);
     for (name, data) in parts {
         zip.start_file(*name, opts).expect("in-memory zip write");
         zip.write_all(data).expect("in-memory zip write");

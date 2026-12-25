@@ -50,7 +50,7 @@ fn sample_is_valid_zip_with_opc_parts() {
     let bytes = generate_sample_aasx();
     assert_eq!(&bytes[..4], b"PK\x03\x04", "local file header signature");
     let mut zip = zip::ZipArchive::new(Cursor::new(&bytes)).expect("valid zip");
-    let names: Vec<String> = zip.file_names().map(String::from).collect();
+    let names: Vec<String> = zip.file_names().map(|n| n.unwrap().into_owned()).collect();
     for required in [
         "[Content_Types].xml",
         "_rels/.rels",
@@ -668,12 +668,12 @@ fn falls_back_when_aas_spec_target_is_missing() {
     let mut parts: Vec<(String, Vec<u8>)> = Vec::new();
     for i in 0..zip.len() {
         let mut f = zip.by_index(i).unwrap();
-        if f.name() == "aasx/elsewhere.xml" {
+        if f.name().unwrap() == "aasx/elsewhere.xml" {
             continue;
         }
         let mut buf = Vec::new();
         f.read_to_end(&mut buf).unwrap();
-        parts.push((f.name().to_string(), buf));
+        parts.push((f.name().unwrap().into_owned(), buf));
     }
     parts.push(("aasx/real.aas.xml".into(), env.into_bytes()));
     let refs: Vec<(&str, &[u8])> = parts.iter().map(|(n, b)| (n.as_str(), b.as_slice())).collect();
