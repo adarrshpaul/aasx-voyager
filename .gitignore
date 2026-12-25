@@ -1,0 +1,12 @@
+node_modules/
+target/
+*.tgz
+# Built by scripts/build-wasm.mjs from crate/
+crate/pkg/
+packages/*/wasm/
+# Written by scripts/sync-toolkit.mjs from packages/aasx-parser
+packages/aasx-toolkit/bin/
+packages/aasx-toolkit/index.js
+packages/aasx-toolkit/index.d.ts
+packages/aasx-toolkit/headless.js
+packages/aasx-toolkit/headless.d.ts

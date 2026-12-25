@@ -1,0 +1,6 @@
+{
+  "name": "aasx-viewer/angular",
+  "main": "../src/angular/index.js",
+  "module": "../src/angular/index.js",
+  "types": "./index.d.ts"
+}

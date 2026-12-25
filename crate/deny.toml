@@ -1,0 +1,32 @@
+[advisories]
+ignore = [
+    { id = "RUSTSEC-2026-0194", reason = "reachable, but bounded: xmldom.rs refuses more than 256 attributes on one element" },
+    { id = "RUSTSEC-2026-0195", reason = "unbounded namespace allocation in NsReader not reachable, aasx parser does not use NsReader" },
+    { id = "RUSTSEC-2026-0367", reason = "SUID/SGID bits not preserved in client-side wasm in-memory extraction" },
+    { id = "RUSTSEC-2026-0368", reason = "ZipArchive::extract symlink vulnerability not reachable, aasx parser does not use extract()" },
+    { id = "RUSTSEC-2026-0369", reason = "ZipArchive::extract permissions vulnerability not reachable, aasx parser does not use extract()" },
+    { id = "RUSTSEC-2026-0429", reason = "ZipArchive::extract symlink buffer abort not reachable, aasx parser does not use extract()" },
+    { id = "RUSTSEC-2026-0545", reason = "AES entries: the aes-crypto feature of zip is not enabled" },
+    { id = "RUSTSEC-2026-0548", reason = "ZipStreamReader is not used; entries are read through ZipArchive" },
+]
+
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "warn"
+unknown-git = "warn"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

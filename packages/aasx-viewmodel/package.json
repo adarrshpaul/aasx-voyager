@@ -1,0 +1,59 @@
+{
+  "name": "aasx-viewmodel",
+  "version": "0.4.0",
+  "description": "Turns Asset Administration Shell (AAS) data from an .aasx file into simple objects for your own UI: nameplate, technical data, documents and submodel tree. No dependencies.",
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "index.js",
+    "attachments.js",
+    "timeseries.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "aasx",
+    "aasx-viewmodel",
+    "aas",
+    "viewmodel",
+    "view",
+    "ui",
+    "asset-administration-shell",
+    "digital-product-passport",
+    "dpp",
+    "industry-4.0",
+    "idta",
+    "iec-63278",
+    "digital-twin",
+    "typescript"
+  ],
+  "homepage": "https://paulcreates.online/aasx-viewer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adarrshpaul/aasx-voyager.git",
+    "directory": "packages/aasx-viewmodel"
+  },
+  "bugs": "https://github.com/adarrshpaul/aasx-voyager/issues",
+  "author": "Adarrsh Paul (https://paulcreates.online)",
+  "license": "MIT OR Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "sideEffects": false
+}

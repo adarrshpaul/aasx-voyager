@@ -1,0 +1,78 @@
+{
+  "name": "aasx-parser",
+  "version": "0.4.0",
+  "description": "AASX parser for JavaScript and TypeScript. Open Asset Administration Shell (.aasx) files in Node.js or the browser and export AAS JSON. Rust/WebAssembly, with a command-line tool.",
+  "type": "module",
+  "main": "./index.js",
+  "module": "./index.js",
+  "types": "./index.d.ts",
+  "bin": {
+    "aasx": "bin/cli.js",
+    "aasx-wasm": "bin/cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "headless.js",
+    "headless.d.ts",
+    "bin",
+    "wasm",
+    "README.md",
+    "LICENSE",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./headless": {
+      "types": "./headless.d.ts",
+      "default": "./headless.js"
+    },
+    "./cli": "./bin/cli.js",
+    "./wasm/aasx_bg.wasm": "./wasm/aasx_bg.wasm",
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "aasx",
+    "aasx-wasm",
+    "asset-administration-shell",
+    "digital-product-passport",
+    "dpp",
+    "industry-4.0",
+    "iec-63278",
+    "idta",
+    "basyx",
+    "wasm",
+    "webassembly",
+    "digital-twin",
+    "submodel",
+    "opc-ua",
+    "circular-economy",
+    "battery-passport",
+    "aasx-parser",
+    "aasx-file",
+    "aas",
+    "javascript",
+    "typescript"
+  ],
+  "homepage": "https://paulcreates.online/aasx-viewer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adarrshpaul/aasx-voyager.git",
+    "directory": "packages/aasx-parser"
+  },
+  "bugs": "https://github.com/adarrshpaul/aasx-voyager/issues",
+  "author": "Adarrsh Paul (https://paulcreates.online)",
+  "license": "MIT OR Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "sideEffects": false
+}

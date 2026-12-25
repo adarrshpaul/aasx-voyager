@@ -1,0 +1,92 @@
+{
+  "name": "aasx-viewer",
+  "version": "0.4.0",
+  "description": "AASX viewer web component for React, Angular, Vue, Svelte and plain HTML. Shows the nameplate, technical data and documents of an Asset Administration Shell. Use it with aasx-parser and aasx-viewmodel.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "src",
+    "react",
+    "angular",
+    "styles.css",
+    "preview.jpg",
+    "index.d.ts",
+    "README.md",
+    "LICENSE",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./react": {
+      "types": "./react/index.d.ts",
+      "default": "./src/react/index.js"
+    },
+    "./angular": {
+      "types": "./angular/index.d.ts",
+      "default": "./src/angular/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "aasx",
+    "aasx-viewer",
+    "web-components",
+    "custom-elements",
+    "react",
+    "angular",
+    "digital-product-passport",
+    "dpp",
+    "industry-4.0",
+    "iec-63278",
+    "idta",
+    "digital-twin",
+    "submodel",
+    "nameplate",
+    "aas",
+    "asset-administration-shell",
+    "web-component"
+  ],
+  "homepage": "https://paulcreates.online/aasx-viewer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adarrshpaul/aasx-voyager.git",
+    "directory": "packages/aasx-viewer"
+  },
+  "bugs": "https://github.com/adarrshpaul/aasx-voyager/issues",
+  "author": "Adarrsh Paul (https://paulcreates.online)",
+  "license": "MIT OR Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "aasx-viewmodel": ">=0.2.0",
+    "react": ">=16.8.0",
+    "@angular/core": ">=17.3.0"
+  },
+  "peerDependenciesMeta": {
+    "aasx-viewmodel": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "sideEffects": [
+    "./src/index.js",
+    "./styles.css"
+  ]
+}

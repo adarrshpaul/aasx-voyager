@@ -1,0 +1,6 @@
+{
+  "name": "aasx-viewer/react",
+  "main": "../src/react/index.js",
+  "module": "../src/react/index.js",
+  "types": "./index.d.ts"
+}
